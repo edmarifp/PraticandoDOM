@@ -1,74 +1,280 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teste de DOM</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOREMIPSUM</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #111318;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+header {
+    background: #20232b;
+    border: 5px solid #292d36;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #bd2933;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #bd2933;
+}
+
+/* ÍCONES */
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.icons > svg {
+    width: 23px;
+    height: 23px;
+    stroke: #ddd;
+    fill: none;
+    stroke-width: 2;
+    cursor: pointer;
+}
+
+/* PERFIL PRETO E BRANCO */
+.profile {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile svg {
+    width: 21px;
+    height: 21px;
+    stroke: black;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* CARTÕES */
+main {
+    background: #20232b;
+    border: 5px solid #292d36;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.card {
+    background: #20232b;
+    padding: 10px;
+    color: #ddd;
+}
+
+.imagem {
+    height: 110px;
+    background: #a91f29;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 8px 0;
+    color: #ddd;
+}
+
+p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.4;
+}
+
+/* RODAPÉ */
+footer {
+    background: #20232b;
+    color: #ccc;
+    text-align: center;
+    padding: 25px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    font-weight: bold;
+}
+
+/* GALERIA */
+.galeria {
+    background: #20232b;
+    padding: 25px;
+    margin-top: 150px;
+}
+
+/* LOREM CENTRALIZADO */
+.galeria h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.fotos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.foto {
+    height: 110px;
+    background: #a91f29;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 750px) {
+    header {
+        flex-wrap: wrap;
     }
 
-    .container {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      width: 320px;
-      box-shadow: 0 4px 15px #0001;
+    main {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      box-sizing: border-box;
-      border-radius: 6px;
+    .fotos {
+        grid-template-columns: repeat(2, 1fr);
     }
-
-    input {
-      border: 1px solid #ccc;
-    }
-
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      cursor: pointer;
-    }
-
-    #resultado {
-      background: #e0f2fe;
-      padding: 15px;
-      margin-top: 20px;
-      border-radius: 6px;
-      min-height: 25px;
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
-  <div class="container">
-    <h2>Teste de DOM</h2>
+<!-- CABEÇALHO -->
+<header>
 
-    <input id="campo1" type="text"
-      placeholder="Digite o primeiro valor">
+    <div class="logo">NOREMIPSUM</div>
 
-    <input id="campo2" type="text"
-      placeholder="Digite o segundo valor">
+    <nav>
+        <a href="#">Lorem</a>
+        <a href="#">Lorem</a>
+        <a href="#">Lorem</a>
+        <a href="#">Lorem</a>
+        <a href="#">Lorem</a>
+    </nav>
 
-    <button onclick="executar()">Executar</button>
+    <div class="icons">
 
-    <div id="resultado">
-      Resultado aparecerá aqui.
+        <!-- LUPA -->
+        <svg viewBox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="M16 16L21 21"/>
+        </svg>
+
+        <!-- SINO -->
+        <svg viewBox="0 0 24 24">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+        </svg>
+
+        <!-- PERFIL -->
+        <div class="profile">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="3"/>
+                <path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>
+            </svg>
+        </div>
+
     </div>
-  </div>
+
+</header>
+
+<!-- CINCO CARTÕES -->
+<main>
+
+    <div class="card">
+        <div class="imagem"></div>
+        <h2>Lorem</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+
+    <div class="card">
+        <div class="imagem"></div>
+        <h2>Lorem</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+
+    <div class="card">
+        <div class="imagem"></div>
+        <h2>Lorem</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+
+    <div class="card">
+        <div class="imagem"></div>
+        <h2>Lorem</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+
+    <div class="card">
+        <div class="imagem"></div>
+        <h2>Lorem</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+
+</main>
+
+<!-- CINCO LOREM -->
+<footer>
+    <span>Lorem</span>
+    <span>Lorem</span>
+    <span>Lorem</span>
+    <span>Lorem</span>
+    <span>Lorem</span>
+</footer>
+
+<!-- GALERIA NO FINAL -->
+<section class="galeria">
+
+    <h2>Lorem</h2>
+
+    <div class="fotos">
+        <div class="foto"></div>
+        <div class="foto"></div>
+        <div class="foto"></div>
+        <div class="foto"></div>
+        <div class="foto"></div>
+        <div class="foto"></div>
+    </div>
+
+</section>
 
 </body>
 </html>
